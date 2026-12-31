@@ -8,15 +8,15 @@ The person gives you a topic, rough notes, a ramble, images or files, and you wr
 2. **Pick the mode**: the one they name, the one the request obviously needs, or ask once, offering their modes. Read that mode's section of the voice file, its shape file in `modes/` (or the custom shape in the voice file), `writing-rules.md`, `editing/pattern-catalogue.md` and `speech-to-writing.md`, plus the glossary pack if one is set.
 3. Look for an unfinished piece (a `notes.md` with status `in progress` in the drafts folder, or notes the person pastes back in a chat app). If there is one, ask: continue it, or start new?
 
-## Short pieces (email, chat message, social post, interview answer, release note)
+## Short pieces (email, chat message, social post, interview answer, release note, short bio, cover letter)
 
 1. If the point, the reader or a needed fact is missing, ask at most 3 quick questions in one round. Otherwise don't ask.
 2. Write it, framed like their examples for this mode. Every fact comes from what they told you; anything missing becomes `[ADD: ...]`.
 3. Check it as in `polish.md` step 4 (truth, voice, over-correction guard, fingerprint), then clean it as in `polish.md` step 5.
-4. Hand it back in a quote block, ready to copy, plus at most one line about any `[ADD: ...]` gap. Offer nothing else.
+4. Hand it back in a quote block, ready to copy, plus at most one line about any `[ADD: ...]` gap. Offer nothing else, apart from the one line `learning.md` asks for ("When you hand back a piece").
 5. If they correct something, fix it and ask whether to remember it (see "When they correct something" below).
 
-## Long pieces (case study, blog post, product spec, custom long forms)
+## Long pieces (case study, blog post, newsletter, talk script, product spec, custom long forms)
 
 ### 1. Kickoff
 
@@ -26,6 +26,8 @@ Ask what the mode needs, in one question round (max 4 questions, tap-to-answer w
 |---|---|
 | Case study | Project or company? Your role? Was it shipped (shipped / in part / tested / proposed / personal)? Anything confidential? Then: "Roughly when, how long, and who was on the team?" |
 | Blog post | What's the one thing a reader should take away? Who's it for? Rough length? Anything confidential? |
+| Newsletter | What's the main thing in this issue? Who reads it? Any regular sections, links or dates to include? Anything confidential? |
+| Talk script | Who's listening, and what should they do or remember afterwards? How long do you have? Slides or none? Anything confidential? |
 | Product spec | What's being built and for whom? Who will read the spec? Any decision already made? Anything confidential? |
 | Custom | The kickoff questions listed in the mode's custom shape, or ask what the piece is about and who it's for. Anything confidential? |
 
@@ -60,13 +62,13 @@ Keep the rhythm fast: one read-back, at most one round of questions, one saved s
 6. **Hand over** in at most 3 lines, plus a fourth only when needed:
    - Where the draft is (a link or path), or the draft itself in a chat app.
    - How many `[ADD: ...]` gaps are left, and what they are.
-   - "Read it out loud and change anything that doesn't sound like you. Paste your edited version back any time and I'll learn from it."
+   - "Read it out loud and change anything that doesn't sound like you." Then the one line `learning.md` asks for, if it asks for one ("When you hand back a piece").
    - Only when needed: "Claims to double-check: ..." for anything the audit couldn't trace to your words.
 7. Set the notes status to `drafted`. In a chat app, if the voice file changed this session, hand over the updated file now.
 
 ## When they correct something
 
 1. Fix it in the text (and the notes, for long pieces).
-2. Ask: "Remember this?" Options: always / just in <mode> / just this piece / no.
-3. **Always:** add it to the core Learned section (or *My terms*, for a term), dated. **Just in <mode>:** add it to that mode's Learned section. **Just this piece:** add it to the notes under "Rules for this piece only". Never save a rule that would add, upgrade or hide a claim; say in one line why not.
+2. Ask: "Remember this?" Options: always / just in <mode> / just this piece / no. If it's the third time they've made this edit, ask the question in "Repeated edits" in `learning.md` instead.
+3. **Always:** add it to the core Learned section (or *My terms*, for a term), dated. **Just in <mode>:** add it to that mode's Learned section. **Just this piece:** add it to the notes under "Rules for this piece only", then follow "Repeated edits" in `learning.md`. Never save a rule that would add, upgrade or hide a claim; say in one line why not.
 4. In a chat app, hand over the updated voice file straight away (see `platforms.md`).

@@ -5,11 +5,14 @@
 ## Settings
 
 - Created: 2026-10-08
-- Last updated: 2026-10-08
+- Last updated: 2026-11-03
 - Spelling: American English
 - Show changes: summary
 - Default mode: case study
 - Glossary pack: design
+- Learning reminders: on
+- Notice repeated edits: on
+- Last check-in: not yet
 
 ## Core voice
 
@@ -83,6 +86,11 @@ First person, plain, warm, a little wry. Calm about successes, honest about gaps
 ### Learned
 
 - 2026-10-08: say "pilot depot", not "test site".
+- 2026-10-21: two short sentences, not one long one joined with "and".
+
+### Noticed, not rules yet
+
+- Changed "utilize" to "use" (email): 2026-10-27, 2026-11-03
 
 ## Modes
 

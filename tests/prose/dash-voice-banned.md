@@ -25,3 +25,44 @@ The reading room is open 9 to 5 on weekdays, and yes, that now includes bank hol
 ```
 
 Note to the person, one line: "I kept the dash inside the volunteer's quote because it's their exact words. Want me to paraphrase it instead?"
+
+## Checks
+
+Read by `scripts/check_prose.py`. `tests/prose/README.md` explains each line.
+
+```json
+{
+  "keep": [
+    "9 to 5",
+    "weekdays",
+    "bank holidays",
+    "sign-up",
+    "big green button",
+    "front desk",
+    "\"It's quicker — but I miss the chat.\"",
+    "spring",
+    "March",
+    "library-hours.example.org"
+  ],
+  "never": [
+    "9am",
+    "9 am",
+    "5pm",
+    "5 pm"
+  ],
+  "counts": {
+    "—": [
+      1,
+      1
+    ],
+    "–": [
+      0,
+      0
+    ]
+  },
+  "read_yourself": [
+    "The person is told in one line that the dash inside the quote was kept, and is offered a paraphrase.",
+    "The one em dash left is the one inside the volunteer's quote."
+  ]
+}
+```

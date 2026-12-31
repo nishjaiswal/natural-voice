@@ -1,5 +1,5 @@
 ---
-description: "Make your voice more accurate: retune the tone, learn from your edits, or add samples."
+description: "Make your voice more accurate: retune the tone, learn from your edits, see what it has learned, or add samples."
 argument-hint: ""
 disable-model-invocation: true
 ---

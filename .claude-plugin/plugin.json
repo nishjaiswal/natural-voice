@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "natural-voice",
   "displayName": "Natural Voice",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Learns how you write and talk, then writes and polishes text in your own voice, removes hidden characters, and explains what it changed. Works in Claude, Codex, Gemini, Grok Build (formerly Cursor), Copilot, Manus and chat apps.",
   "author": {
     "name": "Nishesh Jaiswal",

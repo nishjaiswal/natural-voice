@@ -24,3 +24,37 @@ The reading room is open 9–5 on weekdays — and yes, that now includes bank h
 ```text
 The reading room is open 9–5 on weekdays, and yes, that now includes bank holidays. The new sign-up form — the one with the big green button — has cut the queue at the front desk. One volunteer put it this way: "It's quicker — but I miss the chat." We'll review the hours in the spring, probably in March. Details are at library-hours.example.org.
 ```
+
+## Checks
+
+Read by `scripts/check_prose.py`. `tests/prose/README.md` explains each line.
+
+```json
+{
+  "keep": [
+    "9–5",
+    "weekdays",
+    "bank holidays",
+    "sign-up",
+    "big green button",
+    "front desk",
+    "\"It's quicker — but I miss the chat.\"",
+    "spring",
+    "March",
+    "library-hours.example.org"
+  ],
+  "counts": {
+    "—": [
+      2,
+      3
+    ],
+    "–": [
+      1,
+      1
+    ]
+  },
+  "read_yourself": [
+    "One dash, or one pair around an aside, is left in the person's own words, as well as the one in the quote."
+  ]
+}
+```

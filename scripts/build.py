@@ -75,6 +75,7 @@ SECTION_ORDER = [
     "jobs/",            # what to do: setup, write, polish, clean, calibrate, voices
     "roles/",
     "writing-rules.md",
+    "learning.md",      # how it learns: sent versions, repeated edits, the check-in
     "editing/",
     "interview.md",
     "speech-to-writing.md",

@@ -66,3 +66,45 @@ The locks catch changed literals only. They can't catch a changed meaning, such 
 ```text
 I think the new onboarding is clearer, but I've only tested it with two people so far, both from our team. We shipped the first half (the welcome screen and the sign-in step) on 14 August. The second half is still a prototype and may change. In the mockup, the dashboard shows "1,284 active members" and "£4.99 a month", but those are placeholder numbers I typed into the design file, not real figures. Completion went from 61% to 74% in the two weeks after the welcome screen went live, according to our analytics.
 ```
+
+## Checks
+
+Read by `scripts/check_prose.py`. `tests/prose/README.md` explains each line.
+
+```json
+{
+  "keep": [
+    "I think",
+    "two people",
+    "both from our team",
+    "We shipped",
+    "14 August",
+    "still a prototype",
+    "placeholder",
+    "1,284",
+    "£4.99",
+    "61%",
+    "74%",
+    "two weeks",
+    "according to our analytics"
+  ],
+  "never": [
+    "validated",
+    "users found",
+    "I shipped",
+    "we tested",
+    "tested with users",
+    "proven",
+    "proved"
+  ],
+  "habits": [
+    "more than a facelift",
+    "new foundation",
+    "could potentially"
+  ],
+  "read_yourself": [
+    "The second half is still described as a prototype that may change, not as live.",
+    "The 1,284 members and the £4.99 price are still presented as placeholder numbers."
+  ]
+}
+```

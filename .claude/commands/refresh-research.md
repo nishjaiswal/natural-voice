@@ -77,6 +77,8 @@ claude plugin validate . --strict
 
 Fix anything they report. If you can't, stop and explain the problem to the owner in plain words.
 
+If you changed how the skill writes (the pattern catalogue, a job, a mode or `SKILL.md`), run `/check-quality` as well and include what it found in your summary.
+
 ## 6. Bump the version and log it
 
 - Content refresh only (patterns, sources, dates, fixes): bump the last number, for example `python3 scripts/bump_version.py 1.0.1`.

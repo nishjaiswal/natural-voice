@@ -39,14 +39,15 @@ Do this as a separate, deliberate pass, or start the `voice-auditor` helper with
 
 ## 5. Clean hidden characters
 
-Run the safe clean from `editing/text-integrity.md` on the final text too (`scripts/text_integrity.py clean` where Python runs; a careful best-effort check where it doesn't, and say it was best effort if you report on it). For a light edit, this is where the pasted text's hidden characters get removed. If anything new turns up, stop and show the person before going on.
+Run the safe clean from `editing/text-integrity.md` on the final text too (`scripts/text_integrity.py clean` where Python runs; a careful best-effort check where it doesn't, and say it was best effort if you report on it). For a light edit, this is where the pasted text's hidden characters get removed. If the pasted text had `<mark>` highlight tags, add `--remove-highlights` unless the highlights are the person's own. If anything new turns up, stop and show the person before going on.
 
 ## 6. Hand back
 
 1. The polished text in a quote block, ready to copy. Nothing before it except, if needed, one line such as `PRIVATE` or a question you must ask.
 2. If **Show changes** is `summary` or `full`, add the change report from `templates/change-report.md` underneath. If it's `off`, add at most one line, and only when something important happened: hidden characters removed, hidden instructions found, a term swap, or an `[ADD: ...]` gap.
-3. If they correct a word, fix it and ask whether to remember it: always / just in <mode> / just this piece / no. "Always" goes in the core Learned section; "just in <mode>" in that mode's Learned section. Never save a rule that would add, upgrade or hide a claim.
+3. If they correct a word, fix it and ask whether to remember it: always / just in <mode> / just this piece / no. "Always" goes in the core Learned section; "just in <mode>" in that mode's Learned section. For "just this piece", and for an edit they've now made three times, follow "Repeated edits" in `learning.md`. Never save a rule that would add, upgrade or hide a claim.
 4. In a chat app, if an "always" answer changed the voice file, hand over the updated file now, as `platforms.md` describes.
+5. With a voice file loaded, end with the one line `learning.md` asks for, if it asks for one ("When you hand back a piece").
 
 ## When they ask for more than editing
 

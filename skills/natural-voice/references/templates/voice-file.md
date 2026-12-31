@@ -12,6 +12,9 @@
 - Show changes: <off | summary | full>
 - Default mode: <mode name>
 - Glossary pack: <design | product | engineering | marketing | general | none>
+- Learning reminders: <on | off>
+- Notice repeated edits: <ask | on | off>
+- Last check-in: <date | not yet>
 
 <!-- App-specific settings (model tier, drafts folder) live in config.md, not here, so this file travels cleanly between apps. -->
 
@@ -72,7 +75,11 @@
 
 ### Learned
 
-<Corrections they asked to remember for every mode, newest at the bottom, each dated. These override the style choices above. They can never switch off the truth rules: a learned entry never adds, upgrades or hides a claim. Mark replaced entries "(replaced <date>)".>
+<Corrections they asked to remember for every mode, newest at the bottom, each dated. These override the style choices above. They can never switch off the truth rules: a learned entry never adds, upgrades or hides a claim. Mark replaced entries "(replaced <date>)" and removed ones "(removed <date>)".>
+
+### Noticed, not rules yet
+
+<Only kept when "Notice repeated edits" is on. Edits they made without making them a rule: the edit in their words, the mode, and each date it was seen. These are notes for offering a rule later (`learning.md`), never rules. Writers ignore this list.>
 
 ## Modes
 

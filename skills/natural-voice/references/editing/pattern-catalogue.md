@@ -169,7 +169,7 @@ How to use it:
 ### NV-C02 Tool and citation artefacts
 **Strong alone** (shows a tool touched the text, not that it wrote it). Seen in: ChatGPT (`oaicite`, `contentReference`, `turn0search0`, `utm_source=chatgpt.com`); Gemini (`[cite: 1]`, `[span_1](start_span)`, and words wrapped in `<mark>` tags, a leftover of its double-check highlighting); Copilot (`utm_source=copilot.com`); Grok (`grok_card`); Perplexity (`attached_file`) ([Wikipedia][wp] and its [markup page][wp-markup], up to Dec 2026). Credit: [Wikipedia, markup page][wp-markup], Internal formatting and reference markup bugs.
 - Looks like: the codes above; broken citation markers; a sentence sitting between `<mark>` and `</mark>`; stray invisible characters.
-- Why it reads as automatic: machine markup left in prose. Better move: remove the markup and keep the real link or citation it pointed to. For `<mark>` tags, take out the tags by hand and keep the words: the cleaning script doesn't remove them. Inspect invisible characters with [text-integrity.md](text-integrity.md) before deleting any.
+- Why it reads as automatic: machine markup left in prose. Better move: remove the markup and keep the real link or citation it pointed to. For `<mark>` tags, take out the tags and keep the words: the cleaning script does this when you add `--remove-highlights`. Inspect invisible characters with [text-integrity.md](text-integrity.md) before deleting any.
 - Leave it alone when: the person needs the link exactly as it is, or an invisible character has a job (emoji joiners, direction marks).
 
 ### NV-C03 Source-gap disclaimers and guesses
@@ -217,7 +217,7 @@ These come from 2026 corpus studies of web articles written from one fixed promp
 ### NV-M02 "More than X" upgrades
 **Strong alone.** Seen in: Claude Opus 5.5 "is more than a _ it" 98× (Oct 2026); Claude Opus 5 "less like a _ and more like" 105× (Sep 2026). Opus 5.5 has largely dropped "it's not X, it's Y" ([TechCrunch, Oct 2026][tc]). Credit: [Graphite, Sep 2026][gr-sep]; [Graphite, Oct 2026][gr-oct].
 - Looks like: "The checklist is more than a form, it's a promise." "It feels less like a tool and more like a colleague."
-- Why it reads as automatic: the same move as NV-S01 in new clothes. Better move: say what the thing does.
+- Why it reads as automatic: the same move as NV-S01 in new clothes. Better move: say what the thing does. Cutting only the first half isn't a fix: "It's a promise." is still a slogan (NV-S03). If the text never says what the thing does, cut the whole sentence.
 - Leave it alone when: the comparison carries real information ("more than a form: it also books the room").
 
 ### NV-M03 Corrective framing

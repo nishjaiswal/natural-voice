@@ -75,7 +75,19 @@ How to use it:
 |---|---|---|---|---|
 | promptfoo: ASCII smuggling | https://promptfoo.dev/docs/red-team/plugins/ascii-smuggling/ | Unicode tag characters and other invisible text used to hide instructions. | A few times a year | 2026-10-08 |
 
+| Gemini leftovers: gemini-app2api issue 29 | https://github.com/ShawTim/gemini-app2api/issues/29 | Span markers in Gemini output (`[span_0](start_span)` before a passage and `[span_0](end_span)` after it). Opened 2026-12-14. The cleaning script removes both forms. Watch for new forms. | Rarely | 2026-12-31 |
+
 Also search the last six months for new reports of hidden characters or citation leftovers in AI output (for example "unicode tag characters", "invisible characters ChatGPT", "citation markers copy paste"). Note each report's date.
+
+## Lengths and pace for modes
+
+General guides behind the default lengths in the newsletter, short bio, cover letter and talk script modes. They are advice, not research. A person's own samples and limits always win.
+
+| Source | URL | What to look for | Changes | Last checked |
+|---|---|---|---|---|
+| University of Melbourne: Speaking clearly | https://students.unimelb.edu.au/academic-skills/resources/communicating-in-class/presentations/speaking-clearly | A comfortable speaking speed for listeners (150 to 160 words a minute). Page dated 2025-09-23. | Rarely | 2026-12-31 |
+| VirtualSpeech: average speaking rate | https://virtualspeech.com/blog/average-speaking-rate-words-per-minute | Words a minute by setting (presentations 100 to 150). By Dom Barnard, published 2026-10-22. On 2026-12-31 the automated fetch returned a saved copy from the same day. | Rarely | 2026-12-31 |
+| Coursera: how long should a cover letter be | https://www.coursera.org/gb/articles/how-long-should-a-cover-letter-be | Cover letter length (half a page to a page, three to five paragraphs, about half a page in an email). Updated 2025-03-13. It gives no word counts. | Rarely | 2026-12-31 |
 
 ## Model releases
 

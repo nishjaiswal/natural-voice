@@ -1,6 +1,6 @@
 # Mode: custom (learned from the person's samples)
 
-Use this when none of the built-in modes fit. Examples include grant applications, award entries, academic abstracts, client proposals, newsletters, scripts, documentation pages and community posts.
+Use this when none of the built-in modes fit. Examples include grant applications, award entries, academic abstracts, client proposals, documentation pages and community posts.
 
 ## How the shape gets learned (at setup, calibration or when adding a mode)
 

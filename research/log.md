@@ -2,7 +2,9 @@
 
 What each research check found, newest first. Each entry lists findings with their source and date, what was changed in the skill, and questions still open. The sources themselves are in `research/sources.md`. Older notes from before 1.0.0 are in `research/history/`.
 
-## 2026-12-31: Refresh for 1.0.1
+## 2026-12-31: Refresh and new features for 1.1.0
+
+The refresh below was prepared as 1.0.1. It ships in 1.1.0 together with new features, so there is no separate 1.0.1.
 
 How it was checked: from a cloud session. Pages that refuse automated fetches (Wikipedia, OpenAI, Turnitin and most of the install guides) were read in a real browser. Where an automated fetch returned an old saved copy, the entry says so.
 
@@ -23,7 +25,7 @@ Findings:
 - **Codex lists skills differently.** From Codex CLI 0.176.0 the model first sees skill names and locations only, not descriptions, unless a setting is changed. Whether Codex picks Natural Voice without being asked may now depend on the skill's name. Typing `$natural-voice` always works.
 - **Manus** can now import a skill from a GitHub link, as well as from an uploaded zip.
 
-Changed for 1.0.1:
+Changed in the content refresh:
 
 - Pattern catalogue: Argon figures added to NV-S03, NV-S04, NV-R03, NV-R05, NV-I03 and NV-H01. Two new patterns: NV-M08 (stock idioms) and NV-C06 (notes to the editor). Highlight tags added to NV-C02 and placeholder links to NV-C05. The mid-2026 hedges are dated in NV-M04. The unverified GPT-6 word list and its sentence-length claim are gone. Wikipedia credits point at the right pages. A new word-list row for Argon.
 - Model tiers: OpenAI and Google family names.
@@ -36,14 +38,12 @@ Looked at and left alone:
 
 - **Humanizer's add-a-detail rule.** It conflicts with our truth rules, so nothing from 4.0.0 or later was folded in.
 - **Agent Plugins 1.1.0.** The root `plugin.json` stays on 1.0.0. Moving up could make Codex, Copilot or Grok Build refuse the plugin, and 1.1.0 only adds hooks, which we don't use.
-- **The cleaning script.** It does not remove Gemini's `<mark>` tags. The catalogue tells the app to take them out by hand. Teaching the script to do it is a code change for a later version.
 - **Install steps.** Nobody has tested installs in Codex, Manus, Antigravity or Grok Build since these changes, so the README steps are the same apart from the new name.
 
 Open questions:
 
 - Does Codex still pick Natural Voice on its own now that it hides skill descriptions? This needs a real test in Codex.
 - Do the install steps still work in Grok Build after the rename? This needs a real test.
-- Should the cleaning script remove `<mark>` tags?
 - Is text from the Gemini API watermarked with SynthID, or only text in Google's own apps? (Carried over.)
 - How strongly do providers' terms forbid removing marks, and does that affect editing tools like this one? OpenAI's help article is the first provider rule we have read ourselves. (Carried over.)
 - What licence does unslop use? Its README says MIT, but we have not seen the licence file. (Carried over.)
@@ -52,6 +52,33 @@ Answered since last time:
 
 - "Astra" is OpenAI's own name for its flagship GPT family.
 - The GPT-6 word list never got a second source, and its only listing was withdrawn. It has been removed.
+- Should the cleaning script remove `<mark>` tags? Yes, when asked to. See "Added for 1.1.0" below.
+
+Read for the new features:
+
+- **Gemini span markers.** An issue on the gemini-app2api project (number 29, opened 14 December 2026) shows Gemini output with `[span_0](start_span)` before a passage and `[span_0](end_span)` after it. Our catalogue already named the first form. One report, so watch for other forms.
+- **Speaking pace.** The University of Melbourne's study skills page (dated 23 September 2025) says about 150 to 160 words a minute is comfortable for listeners. VirtualSpeech (Dom Barnard, 22 October 2026) gives 100 to 150 for presentations.
+- **Cover letter length.** Coursera's guide (updated 13 March 2025) says half a page to a page, in three to five paragraphs, and about half a page in the body of an email. It gives no word counts.
+
+Added for 1.1.0:
+
+- **The cleaning script** (now 2.1.0) finds `<mark>` highlight tags. It keeps them by default, because a writer can add highlights on purpose, and removes them with `--remove-highlights`, keeping the words between them. The skill adds that option for ordinary writing and leaves the person's own highlights alone. Tags inside Markdown code are not counted. It also removes both forms of Gemini's span markers.
+- **Learning** (`references/learning.md`): an invitation to paste the version that was sent, an offer to turn an edit made three times into a rule, and a check-in on what has been learned. Everything still needs a yes, and it all stays in the person's voice file. The numbers (three times; five new entries or 90 days) are our own starting points, not research.
+- **Four modes:** newsletter, short bio, cover letter and talk script. The talk script plans for about 130 words a minute, our own choice between the two pace figures above. The cover letter's 200 to 400 words is our conversion of Coursera's page lengths.
+- **Quality checks:** `scripts/check_prose.py`, checks in each file in `tests/prose/`, thirteen learning conversations in `tests/learning/scenarios.md`, and the maintainer command `/check-quality`.
+
+What the first quality check found (31 December 2026). Helper agents stood in for an app: a smaller Claude model following the skill files, not a real install.
+
+- **Example texts:** 11 of 13 passed. Both misses were one habit. With a "more than X, it's Y" line (NV-M02), the rewrite cut the first half and kept the second as a slogan. The released 1.0.0 did the same on the same two texts. NV-M02 now says that cutting only the first half isn't a fix. After that, all 13 passed. That includes a new sentence in `false-positives.md` where the comparison carries a fact and has to stay.
+- **Checks that were too strict:** three, each stricter than the skill's own rules. A web address counted as three words. A single weak-alone phrase failed without a cluster (the new `clusters` line fixes that). The talk script accepted only one way of writing its numbers.
+- **Learning conversations:** all 13 went as written, and nothing became a rule without a yes. Two wording changes followed. The invitation to paste the sent version is now left out when the same reply already asks about remembering something. "Stop asking, just save it" now counts as a yes to the list of noticed edits, never to rules.
+- **Seen and left alone:** in `dash-voice-banned`, the reply kept the dash inside the quotation and said so, but offered to swap it for a comma, where the example expects an offer to paraphrase. The skill doesn't spell that offer out.
+
+Open questions from the new features:
+
+- Are three repeats, five new entries and 90 days the right numbers? They need feedback from real use.
+- Do the default lengths in the new modes suit people? They rest on general guides, and a person's samples always win.
+- Does Gemini leave other markers behind? We have one report of span markers.
 
 Not checked this time: stop-slop, no-ai-slop, berenslab, slop-score, EQ-Bench, the arXiv searches, Anthropic's watermark post, Google's SynthID pages, the C2PA pages, GPTZero news, artificialintelligenceact.eu, promptfoo, the Claude app release notes, Claude Code's marketplace guide and Claude's guide to using skills. The Humanizer changelog and the Gemini pages came back as old saved copies.
 

@@ -2,13 +2,42 @@
 
 What changed in each release of Natural Voice, newest first. Version numbers follow the rule in `scripts/bump_version.py`: the last number for content refreshes and fixes, the middle number for new features.
 
-## 1.0.1 (2026-12-31)
+## 1.1.0 (2026-12-31)
 
-A content refresh. The commands and your voice file work exactly as before.
+New features and a content refresh. The commands you already use and your voice file work as before. The refresh was prepared as 1.0.1 and ships here, so there is no separate 1.0.1.
+
+Learning from you (it still asks before it remembers anything):
+
+- **The version you sent.** After a draft, Natural Voice invites you once to paste what you actually sent. It compares the two and asks which of your changes to remember.
+- **Edits you keep making.** When you make the same change three times, it offers to make it a rule: always, just in that mode, or not now. To notice this across conversations it keeps a short list in your voice file, and it asks before it starts one.
+- **A check-in.** Say "what have you learned about me?" to see everything it has learned, and keep, change or remove any of it. It also offers this by itself after five new things, or after 90 days with something new.
+- **Easier saving in chat apps.** Whenever your voice file changes, it says what changed and hands you the updated file, as a download where the app can make one.
+- **Where it goes.** What it learns lives in your voice file and nowhere else. Natural Voice has no server, so nothing reaches its maker or other people who use it. Say "stop asking" to turn the reminders off. A made-up walk-through is in `examples/learning.md`.
+
+New places to write:
+
+- Four new modes: newsletter issue, short bio, cover letter and talk script. Each keeps the same promise as the rest: every fact comes from you, and anything missing shows up as an `[ADD: ...]` gap.
+
+A smarter cleaner:
+
+- It finds the highlight tags (`<mark>`) that Gemini can leave around words. In Polish and Clean, Natural Voice takes the tags out of ordinary writing, keeps the words and tells you. It leaves highlights you added yourself, and tags inside code. Run by hand, the script keeps them unless you add `--remove-highlights`.
+- It removes another Gemini leftover: span markers such as `[span_1](start_span)`.
+
+Quality checks (for anyone who maintains Natural Voice):
+
+- Thirteen made-up example texts in `tests/prose/` now say what a good result must keep and must not contain. A new script, `scripts/check_prose.py`, scores a rewrite against them and sorts problems into invented or changed facts, missed AI habits, a lost voice, a wrong shape and hidden characters.
+- Thirteen made-up conversations in `tests/learning/scenarios.md` test the learning: that it asks first, never learns a fact as a rule, and doesn't nag.
+- A maintainer command, `/check-quality`, runs the skill on every example and conversation and reports what it finds. Every pull request also checks that the examples and their checks agree.
+
+Fixed:
+
+- A line such as "it's more than a form, it's a promise" used to lose only its first half, which left a slogan behind ("It's a promise."). Natural Voice now says what the thing does, or cuts the sentence when the text never says. The first quality check found this.
+
+Content refresh:
 
 - New habits from Google's latest model, Gemini 4 Argon: stock phrases such as "bridges the gap" and "half the battle", a return of "furthermore", and words like "fantastic" and "drastically". They are in the pattern list with their measured rates.
 - Two new patterns: stock idioms (NV-M08), and notes to the editor that an AI leaves inside a draft, often hidden in a comment (NV-C06). Natural Voice takes such a note out of the text and tells you what it said.
-- More leftovers to look for: highlight tags left behind by Gemini, and placeholder links.
+- One more leftover to look for: placeholder links.
 - Removed a GPT-6 word list that was never confirmed. Wikipedia, its only source, withdrew it in December 2026.
 - Dashes stay on the faded list. A note now says Gemini 4 Argon uses more of them than Claude or GPT do, but still fewer than people.
 - Watermark notes brought up to date. Claude now marks text from older models too. OpenAI has marked ChatGPT and Codex text in the EU since 2 December 2026 (the earlier note said October).
