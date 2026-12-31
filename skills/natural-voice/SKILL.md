@@ -4,8 +4,8 @@ description: "Learns how someone writes and talks (a short interview, their writ
 license: MIT
 compatibility: "Any app that supports Agent Skills, or as pasted instructions elsewhere. Python 3 is optional and only used for the hidden-character and fingerprint scripts."
 metadata:
-  version: "1.0.0"
-  released: "2026-10-08"
+  version: "1.0.1"
+  released: "2026-12-31"
 ---
 
 # Natural Voice

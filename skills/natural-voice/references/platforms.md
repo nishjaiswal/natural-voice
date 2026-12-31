@@ -6,7 +6,7 @@ Natural Voice is written once and runs in many apps. Work out which kind of app 
 
 | Kind | Examples (as of 2026) | Can save files between sessions? | Has a multiple-choice question tool? | Can start helper agents? |
 |---|---|---|---|---|
-| **Coding agent** | Claude Code, OpenAI Codex, Gemini CLI or Antigravity, Cursor, GitHub Copilot, OpenCode, Devin, Mistral Vibe CLI | Yes | Often (e.g. AskUserQuestion in Claude Code) | Often (e.g. subagents in Claude Code) |
+| **Coding agent** | Claude Code, OpenAI Codex, Gemini CLI or Antigravity, Grok Build (called Cursor until November 2026), GitHub Copilot, OpenCode, Devin, Mistral Vibe CLI | Yes | Often (e.g. AskUserQuestion in Claude Code) | Often (e.g. subagents in Claude Code) |
 | **Desktop or agent workspace** | Claude Cowork, ChatGPT agent or work mode, Manus, Perplexity Computer | Only inside the folder the person connected | Sometimes | Sometimes |
 | **Chat app** | Claude, ChatGPT, Gemini, Perplexity, Mistral Vibe, Copilot (in a chat, project, GPT, Gem or Space) | No | No | No |
 
@@ -25,7 +25,7 @@ Feature names and availability change often and vary by plan. Check what tools y
 
 ## Saving the voice file and drafts
 
-**If you're a coding agent running on the person's own computer** (Claude Code, Codex CLI, Gemini CLI or Antigravity, Cursor, Copilot, OpenCode, Vibe CLI):
+**If you're a coding agent running on the person's own computer** (Claude Code, Codex CLI, Gemini CLI or Antigravity, Grok Build, Copilot, OpenCode, Vibe CLI):
 - Everything lives in one visible folder, **`~/Documents/Natural Voice/`** (the person's Documents folder on Mac, Windows or Linux; if there is no Documents folder, use `~/Natural Voice/`). It's visible on purpose, so people can find their voice file in Finder or Explorer and upload it to other apps.
 - Voice files: `~/Documents/Natural Voice/voices/<voice-name>.voice.md`
 - Settings: `~/Documents/Natural Voice/config.md` (default voice, model tier, drafts folder), in the layout of `templates/config-file.md`
@@ -83,7 +83,7 @@ Natural Voice changes as AI writing habits change. If `metadata.released` in `SK
 |---|---|
 | Claude Code | `/plugin marketplace update natural-voice`, or switch on auto-update once in `/plugin` > Marketplaces |
 | Claude (web, desktop, Cowork) | If installed from the GitHub marketplace with "Sync automatically", nothing to do. If uploaded as a zip, download the newest zip from the project's GitHub Releases page and upload it again |
-| Codex, Cursor, Copilot, Gemini CLI, OpenCode, Devin | `npx skills update` |
+| Codex, Grok Build (formerly Cursor), Copilot, Gemini CLI, OpenCode, Devin | `npx skills update` |
 | Gemini CLI extension | `gemini extensions update natural-voice` |
 | Antigravity | Run the install command again |
 | Manus, ChatGPT and other apps with uploaded skills | Download the newest zip from GitHub Releases and upload it again |

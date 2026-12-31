@@ -2,17 +2,17 @@
 
 Natural Voice is MIT licensed: see the LICENSE file that comes with it, or [LICENSE on GitHub](https://github.com/nishjaiswal/natural-voice/blob/main/LICENSE). Its editing guidance draws on the work below. This file says what we used, how we used it, and under what terms. It lives in the skill folder so it ships with every copy of the skill.
 
-Last checked: 8 October 2026.
+Last checked: 31 December 2026.
 
 ## Wikipedia: Signs of AI writing
 
-- **What it is:** a field guide to patterns in AI-generated text, written and maintained by volunteers in WikiProject AI Cleanup. [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). We read [the revision of 8 October 2026](https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&oldid=1379229123).
+- **What it is:** a field guide to patterns in AI-generated text, written and maintained by volunteers in WikiProject AI Cleanup. [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). We read [the revision of 30 December 2026](https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&oldid=1393990439), and its [style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) pages (revisions of 29 December 2026), which were split off from the main page in October 2026.
 - **How we used it:** as a source of patterns, dates and model differences for `references/editing/pattern-catalogue.md`. We describe every pattern in our own words and wrote our own examples. No sentences were copied. Where we repeat single words from its lists (for example the model word lists by era), we credit it next to them.
 - **Licence:** Wikipedia text is available under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0). We copied no text, so our files are not under that licence. If you add text from that page to this project, you must follow CC BY-SA 4.0 for that text.
 
 ## Humanizer
 
-- **What it is:** an MIT-licensed agent skill by Siqi Chen that rewrites AI-sounding text. [blader/humanizer](https://github.com/blader/humanizer). We compared against version 3.1.0.
+- **What it is:** an MIT-licensed agent skill by Siqi Chen that rewrites AI-sounding text. [blader/humanizer](https://github.com/blader/humanizer). We compared against version 3.1.0. We have read its releases up to 5.0.2 (19 December 2026) and taken nothing new from them.
 - **How we used it:** its grouping of patterns, its idea that some patterns count only in clusters ("weak alone"), some of its group names (for example "Inflation and borrowed authority", "Formatting by rule" and "Writing for the wrong reader"), and about ten of its pattern headings, reused word for word (for example "One-line closers and dramatic fragments", "Arguing with no one" and "Re-explaining what the reader knows"). The catalogue cites Humanizer's pattern numbers (§1 to §26) so readers can compare. Our descriptions, examples and rules are our own. We also cite [Humanizer issue #229](https://github.com/blader/humanizer/issues/229) (19 August 2026), an informal study of rewrite quality and detection.
 - **Licence notice**, included because we reused some of its wording:
 
@@ -42,7 +42,7 @@ SOFTWARE.
 
 ## Graphite research
 
-- [AI Tells](https://graphite.io/five-percent/research/ai-tells) (16 September 2026) and [AI Tells: Opus 5.5 update](https://graphite.io/five-percent/research/ai-tells-opus-5-5-update) (1 October 2026), by Gregory Druck, Jose Luis Paredes and Ethan Smith at Graphite.
+- [AI Tells](https://graphite.io/research/ai-tells) (16 September 2026), [AI Tells: Opus 5.5 update](https://graphite.io/research/ai-tells-opus-5-5-update) (1 October 2026) and [AI Tells: Gemini 4 Argon](https://graphite.io/research/ai-tells-gemini-4-argon-update) (21 October 2026), by Gregory Druck, José Luis Paredes and Ethan Smith at Graphite.
 - We quote their phrase ratios as facts, with credit. Their figures come from one corpus of web articles and one fixed prompt. Graphite is a marketing firm and the work is not peer reviewed, so the catalogue marks these figures as secondary.
 - Coverage we also read: [TechCrunch, 1 October 2026](https://techcrunch.com/2026/10/01/opus-5-5-loves-to-tell-you-this-matters-and-other-ai-writing-tells/).
 
@@ -70,7 +70,7 @@ We use facts and short quoted phrases from these papers, with credit. No other t
 We state facts from these pages with links, and quote short phrases only. The Economist's article "How to spot AI writing" (30 July 2026) is cited as secondary, because we read it only through other reports.
 
 - Anthropic: [How Claude's text watermark works](https://www.anthropic.com/news/claude-text-watermark) and [How Claude marks AI-generated content](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content)
-- OpenAI textGrain, via [BleepingComputer](https://bleepingcomputer.com/news/artificial-intelligence/openai-is-adding-invisible-watermarks-to-chatgpt-and-codex-text-in-the-eu)
+- OpenAI textGrain: [OpenAI's page on EU text provenance](https://openai.com/index/eu-text-provenance/) and its [help article](https://help.openai.com/en/articles/8912793), and earlier coverage by [BleepingComputer](https://bleepingcomputer.com/news/artificial-intelligence/openai-is-adding-invisible-watermarks-to-chatgpt-and-codex-text-in-the-eu)
 - Google: [SynthID Text documentation](https://ai.google.dev/responsible/docs/safeguards/synthid)
 - C2PA: [Content Credentials specification 2.4](https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html)
 - European Commission: [Code of Practice on Transparency of AI-generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) and [Article 50 FAQ](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)

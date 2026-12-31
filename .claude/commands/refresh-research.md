@@ -32,7 +32,7 @@ Focus on:
 - **Watermarks, detectors and rules:** changes to how Claude, OpenAI and Google mark text, new independent detector results, and EU AI Act Article 50 and its Code of Practice.
 - **Hidden characters:** new reports of invisible characters, tag characters, citation leftovers or look-alike letters in AI output.
 - **Model releases:** new or retired model families from Anthropic, OpenAI and Google, so the family names in `skills/natural-voice/references/model-tiers.md` stay right.
-- **Agent packaging:** changes to how Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Copilot, Manus, the skills CLI and the Agent Skills and Agent Plugins specifications install or validate skills.
+- **Agent packaging:** changes to how Claude Code, Codex, Gemini CLI, Antigravity, Grok Build (formerly Cursor), Copilot, Manus, the skills CLI and the Agent Skills and Agent Plugins specifications install or validate skills.
 - **Open questions** from the last log entry: check whether any are now answered.
 
 Pages marked "needs a browser" refuse automated fetches. Ask the owner to open them, or say they weren't checked.

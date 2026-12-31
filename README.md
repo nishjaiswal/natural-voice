@@ -11,7 +11,7 @@ Writing that sounds like you.
 
 Natural Voice learns how you write and how you talk. Then it writes new drafts in your voice, and rewrites anything you paste in (your own rough draft, a ramble, or something an AI wrote for you) so it sounds like you on a good day.
 
-It's a free, open [Agent Skill](https://agentskills.io). It works in Claude, ChatGPT and Codex, Gemini, Cursor, GitHub Copilot, Manus and other AI apps.
+It's a free, open [Agent Skill](https://agentskills.io). It works in Claude, ChatGPT and Codex, Gemini, Grok Build (formerly Cursor), GitHub Copilot, Manus and other AI apps.
 
 ## See it work
 
@@ -68,7 +68,7 @@ Everything goes into one **voice file** with a **core voice** (who you are and h
 
 ## The habits it looks for
 
-The catalogue holds 34 current habits, each with an ID, a plain example, and a note on when to leave it alone. Five of the strongest are:
+The catalogue holds 36 current habits, each with an ID, a plain example, and a note on when to leave it alone. Five of the strongest are:
 
 1. **A contrast with no one:** "It's not a form, it's a conversation."
 2. **One-line closers:** "Let that sink in."
@@ -85,7 +85,7 @@ The full list is in [`pattern-catalogue.md`](skills/natural-voice/references/edi
 Natural Voice is a writing tool for your own words. Its limits:
 
 - **It doesn't promise to beat AI detectors.** Removing AI-sounding patterns can make writing read more plainly, but an informal 2026 test of a similar rewrite tool barely moved detector scores, and nobody has tested Natural Voice against them. It never shows a "human score".
-- **It can't remove AI watermarks.** Since August 2026, Claude marks the text its newer models write, and OpenAI reportedly started marking ChatGPT and Codex text in the EU in October 2026. These marks are hidden patterns in *which words get chosen*, not hidden characters. Mostly only the company that made them, or partners it has approved, can check for them, and cleaning characters doesn't touch them. If you run Natural Voice on Claude or ChatGPT, its rewrites may carry that company's mark too.
+- **It can't remove AI watermarks.** Claude has marked the text it writes since August 2026, now on older models as well as new ones, and OpenAI has marked ChatGPT and Codex text in the EU since December 2026. These marks are hidden patterns in *which words get chosen*, not hidden characters. Mostly only the company that made them, or partners it has approved, can check for them, and cleaning characters doesn't touch them. If you run Natural Voice on Claude or ChatGPT, its rewrites may carry that company's mark too.
 - **It removes hidden *characters*.** Things like zero-width spaces, odd spacing, leftover AI citation markers, look-alike letters and hidden text that tries to give an AI instructions. That's useful, and it's a different thing from a watermark. If text carries a content credential (C2PA, a label saying where it came from), Natural Voice keeps it and tells you; it removes it only if you ask.
 - **It's built not to invent.** No made-up facts, numbers, quotes, stories or feelings. Anything missing shows up as a visible `[ADD: ...]` gap.
 
@@ -116,7 +116,7 @@ Natural Voice is a full plugin (the skill plus slash commands and helper agents)
 
 Plugins and skills need a paid plan with code execution turned on. A plugin added in Claude also shows up in Claude Code.
 
-### Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Devin
+### Codex, Grok Build (formerly Cursor), GitHub Copilot, Gemini CLI, OpenCode, Devin
 
 In your computer's Terminal:
 
