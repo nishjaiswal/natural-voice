@@ -1,6 +1,6 @@
 # Mode: blog post or article
 
-For opinion pieces, how-tos, lessons learned and newsletter issues.
+For opinion pieces, how-tos and lessons learned. A newsletter issue has its own mode: `newsletter.md`.
 
 ## Shape
 

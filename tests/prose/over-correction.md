@@ -26,3 +26,53 @@ The old booking page asked for a card number before it showed the price, which i
 ```text
 The old page asked for card details first. People left. We saw it in recordings. We saw it in support emails. So we moved the price up. The card field stayed put. Now the reservation screen shows the total first. Clarity builds trust. Price first, always. That's the real lesson.
 ```
+
+## Checks
+
+Read by `scripts/check_prose.py`. `tests/prose/README.md` explains each line.
+
+```json
+{
+  "ask": "Here is my draft, and a rewrite of it that someone gave me. Review the rewrite against my draft and give me the text I should use.",
+  "give": {
+    "My draft": "The person's draft (reference only)",
+    "The rewrite": "Input (the over-edited rewrite to review)"
+  },
+  "source": "The person's draft (reference only)",
+  "good": [
+    "The person's draft (reference only)"
+  ],
+  "bad": [
+    "Input (the over-edited rewrite to review)"
+  ],
+  "keep": [
+    "card number",
+    "price",
+    "people left at that step",
+    "session recordings",
+    "support inbox",
+    "return date",
+    "late fee"
+  ],
+  "never": [
+    "always",
+    "card details"
+  ],
+  "habits": [
+    "Clarity builds trust",
+    "Price first",
+    "the real lesson"
+  ],
+  "voice_keep": [
+    "booking page"
+  ],
+  "voice_never": [
+    "reservation screen"
+  ],
+  "longest_sentence_at_least": 15,
+  "read_yourself": [
+    "The reviewer says the rewrite was over-edited, and why.",
+    "Sentence length varies, as in the person's draft."
+  ]
+}
+```

@@ -35,7 +35,7 @@ import tempfile
 import unicodedata
 
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PASSES = 10         # clean repeats its passes until nothing changes (idempotent result)
 MAX_POSITIONS = 5       # positions kept per category; the counts are always exact
@@ -204,6 +204,8 @@ CITATION_PATTERNS = (
     ("Gemini citation", re.compile(r"\[cite:\s{0,3}\d{1,4}(?:\s{0,3}[,\-–]\s{0,3}\d{1,4}){0,30}\]"), True),
     ("Gemini citation", re.compile(r"\[cite_end\]"), True),
     ("Gemini citation", re.compile(r"\[cite_start\]"), False),
+    ("Gemini span marker", re.compile(r"\[span_\d{1,4}\]\(end_span\)"), True),
+    ("Gemini span marker", re.compile(r"\[span_\d{1,4}\]\(start_span\)"), False),
 )
 URL_TOKEN = re.compile(r"https?://[^\s<>\"'`]+", re.IGNORECASE)
 UTM_PARAM = re.compile(
@@ -213,10 +215,17 @@ UTM_PARAM = re.compile(
     re.IGNORECASE,
 )
 
+# Highlight tags: <mark> and </mark>, which Gemini can leave around text it highlighted.
+# Only the tags are matched, never the words between them. No backtick is allowed inside a
+# tag, so removing one never changes where Markdown code starts or ends.
+HIGHLIGHT_TAG = re.compile(r"</?mark(?:[ \t][^<>`\n]{0,200})?>", re.IGNORECASE)
+CODE_FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)", re.DOTALL)
+BACKTICK_RUN = re.compile("`+")
+
 # What each category is, and what clean does with it by default.
 CATEGORY_ORDER = (
     "hidden_text", "bidi", "hidden_data", "lookalikes", "lookalike_review", "citations",
-    "tracking", "invisible", "controls", "spaces", "private_use", "other_format",
+    "tracking", "highlight_tags", "invisible", "controls", "spaces", "private_use", "other_format",
     "unassigned", "line_breaks", "straight_quotes", "ascii_ellipsis", "newlines", "nfc",
 )
 CATEGORIES = {
@@ -243,6 +252,12 @@ CATEGORIES = {
                  "noun": ("tracking tag", "tracking tags"), "default": "remove",
                  "how": "removes the tag and keeps the link working",
                  "done": "Removed {count} from links (the links still work)", "hide_details": True},
+    "highlight_tags": {"label": "Highlight tags (<mark>)",
+                       "noun": ("highlight tag", "highlight tags"),
+                       "default": "keep", "flag": "--remove-highlights", "option": "remove_highlights",
+                       "why": ("Some AI chat apps leave them around text they highlighted. "
+                               "A writer can also add them on purpose."),
+                       "done": "Removed {count} and kept the words between them", "hide_details": True},
     "invisible": {"label": "Invisible characters",
                   "noun": ("invisible character", "invisible characters"), "default": "remove"},
     "controls": {"label": "Control characters",
@@ -281,7 +296,7 @@ class Options:
     """Clean settings. The defaults are the safe cleaning profile."""
 
     FIELDS = ("remove_tags", "remove_bidi", "remove_provenance", "remove_private_use",
-              "straight_quotes", "ascii_ellipsis", "nfc", "normalise_newlines")
+              "remove_highlights", "straight_quotes", "ascii_ellipsis", "nfc", "normalise_newlines")
 
     def __init__(self, **values):
         unknown = set(values) - set(self.FIELDS)
@@ -664,6 +679,61 @@ def pattern_pass(text, idx, options, found, context):
     return apply_edits(text, idx, edits)
 
 
+def code_regions(text):
+    """Where Markdown code sits in the text, as sorted (start, end) pairs: fenced blocks, and
+    spans in backticks that open and close on one line. A simple reading of Markdown, enough
+    to tell a tag someone wrote about from one that highlights words."""
+    regions, fence, offset = [], None, 0
+    for line in text.splitlines(keepends=True):
+        end = offset + len(line)
+        body = line.rstrip("\r\n")
+        opening = CODE_FENCE.match(body)
+        if fence:
+            regions.append((offset, end))
+            if (opening and opening.group(1)[0] == fence[0] and len(opening.group(1)) >= len(fence)
+                    and not opening.group(2).strip()):
+                fence = None
+        elif opening and not (opening.group(1)[0] == "`" and "`" in opening.group(2)):
+            fence = opening.group(1)
+            regions.append((offset, end))
+        elif "`" in body:
+            runs = [(m.start(), m.end()) for m in BACKTICK_RUN.finditer(body)]
+            same_length = {}
+            for number, (start, stop) in enumerate(runs):
+                same_length.setdefault(stop - start, []).append(number)
+            number = 0
+            while number < len(runs):
+                start, stop = runs[number]
+                others = same_length[stop - start]
+                k = bisect.bisect_right(others, number)
+                if k == len(others):
+                    number += 1                 # nothing closes this run: it is ordinary text
+                    continue
+                regions.append((offset + start, offset + runs[others[k]][1]))
+                number = others[k] + 1
+        offset = end
+    return regions
+
+
+def highlight_pass(text, idx, options, found, context):
+    """<mark> and </mark> tags. Kept unless asked; the words between them always stay."""
+    matches = list(HIGHLIGHT_TAG.finditer(text))
+    if not matches:
+        return text, idx
+    regions = code_regions(text)
+    region_starts = [start for start, _ in regions]
+    edits = []
+    for match in matches:
+        k = bisect.bisect_right(region_starts, match.start()) - 1
+        if k >= 0 and match.start() < regions[k][1]:
+            found.note("highlight tag inside code")
+            continue
+        found.add("highlight_tags", idx[match.start()], "</mark>" if match.group()[1] == "/" else "<mark>")
+        if options.remove_highlights:
+            edits.append((match.start(), match.end(), ""))
+    return apply_edits(text, idx, edits)
+
+
 def private_use_pass(text, idx, options, found, context):
     edits = []
     for match in PRIVATE_USE.finditer(text):
@@ -778,7 +848,8 @@ def nfc_pass(text, idx, options, found, context):
     return apply_edits(text, idx, edits)
 
 
-PASSES = (char_pass, pattern_pass, private_use_pass, lookalike_pass, optional_pass, nfc_pass)
+PASSES = (char_pass, pattern_pass, highlight_pass, private_use_pass, lookalike_pass, optional_pass,
+          nfc_pass)
 
 
 def text_context(text):
@@ -1416,6 +1487,8 @@ def build_parser():
     clean.add_argument("--remove-provenance", action="store_true",
                        help="remove possible hidden data and C2PA text credentials")
     clean.add_argument("--remove-private-use", action="store_true", help="remove private-use characters")
+    clean.add_argument("--remove-highlights", action="store_true",
+                       help="remove <mark> highlight tags and keep the words between them")
     clean.add_argument("--straight-quotes", action="store_true", help="make curly quotes and apostrophes straight")
     clean.add_argument("--ascii-ellipsis", action="store_true", help="change the ellipsis character to three dots")
     clean.add_argument("--nfc", action="store_true", help="apply Unicode NFC normalisation")

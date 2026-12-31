@@ -45,7 +45,7 @@ These answers are the most useful speaking samples. Encourage length here.
 
 ## Round 4: your places (these become modes)
 
-15. **(quick)** Multiple choice (several allowed): "Where do you write most?" Options: LinkedIn or social posts / Emails / Case studies or portfolio / Chat messages (WhatsApp, Slack) / More...; "More..." offers interview answers, blog posts, product specs, release notes, something else.
+15. **(quick)** Multiple choice (several allowed): "Where do you write most?" Options: LinkedIn or social posts / Emails / Case studies or portfolio / Chat messages (WhatsApp, Slack) / More...; "More..." offers interview answers, blog posts, newsletters, talks, short bios, cover letters, product specs, release notes, something else.
 16. For their top two places, a quick exercise, one at a time: "Here's a situation: <a short, neutral situation that fits the place, e.g. 'a colleague asks if you can review their draft by Friday and you can't'>. Write or say your reply exactly as you would on <place>." Their replies are mode examples. Keep them word for word.
 
 ## What to do with the answers

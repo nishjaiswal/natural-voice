@@ -1,5 +1,5 @@
 ---
-description: "Remove hidden characters and AI citation markers without changing the wording."
+description: "Remove hidden characters, AI citation markers and leftover highlight tags without changing the wording."
 argument-hint: "[paste text]"
 disable-model-invocation: true
 ---

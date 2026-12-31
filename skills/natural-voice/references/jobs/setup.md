@@ -88,11 +88,11 @@ Default: `~/Documents/Natural Voice/drafts/<voice>/`. Offer "somewhere else" and
 ## 10. Save and summarise
 
 1. Fill in `templates/voice-file.md`:
-   - Settings: dates, spelling, show changes, default mode (their most-used place).
+   - Settings: dates, spelling, show changes, default mode (their most-used place), and the learning defaults: `Learning reminders: on`, `Notice repeated edits: ask`, `Last check-in: not yet` (`learning.md`).
    - Core voice: from the interview, the sample analysis and the taste test. Where the taste test and the samples disagree, the taste test wins: record it in the Voice table, note both, and add a dated core Learned entry (for example "Open with the point, not a scene (taste test, <date>)") so it outranks the examples.
    - Fingerprint: the Markdown block from `voice_stats.py`, or "Not measured yet".
    - Modes: one subsection per place they picked, each with its shape (the matching file in `modes/`, or a custom description), reader, adjustments and quoted examples. A mode with no examples yet says so.
-   - Empty Learned sections.
+   - Empty Learned sections, and an empty *Noticed, not rules yet* list.
 2. Save it (`platforms.md` explains where). In a chat app, give the whole file in one code block with the save instruction. Before rewriting an existing voice file, copy it to `<name>.voice.backup.md` first.
 3. If you can save files, save each written sample in `~/Documents/Natural Voice/samples/<voice-name>/` (one file each, exactly as written; `platforms.md`), and create `~/Documents/Natural Voice/config.md` from `templates/config-file.md` if it's missing; otherwise change only the lines for this voice (default voice, tier, drafts folder) and keep everything else.
 4. Tell them in at most 4 lines: the voice name, the modes, the two or three most distinctive things about their voice, and "Paste anything and say **polish**, or tell me what to **write**."

@@ -11,7 +11,7 @@ Writing that sounds like you.
 
 Natural Voice learns how you write and how you talk. Then it writes new drafts in your voice, and rewrites anything you paste in (your own rough draft, a ramble, or something an AI wrote for you) so it sounds like you on a good day.
 
-It's a free, open [Agent Skill](https://agentskills.io). It works in Claude, ChatGPT and Codex, Gemini, Cursor, GitHub Copilot, Manus and other AI apps.
+It's a free, open [Agent Skill](https://agentskills.io). It works in Claude, ChatGPT and Codex, Gemini, Grok Build (formerly Cursor), GitHub Copilot, Manus and other AI apps.
 
 ## See it work
 
@@ -42,13 +42,14 @@ It listens first. You can talk it through, and it works out how you sound from w
 | Say | What happens |
 |---|---|
 | **set up** | A short interview (type or talk), a few samples of your writing, and a "which of these sounds like you?" taste test. It saves everything in one voice file. |
-| **write** an email / LinkedIn post / case study about... | A new draft in your voice, for that place. For long pieces you can talk it through image by image. |
+| **write** an email / LinkedIn post / newsletter / cover letter about... | A new draft in your voice, for that place. For long pieces you can talk it through image by image. |
 | **polish** this | Your text back, rewritten in your voice, with AI patterns and hidden characters removed. |
-| **clean** this | Hidden characters and AI citation markers removed. Nothing else changes. |
+| **clean** this | Hidden characters, AI citation markers and leftover highlight tags removed. Nothing else changes. |
 | **show changes** | From now on, polished text comes with a short "what I changed and why" list. Say **hide changes** to turn it off. |
-| it doesn't sound like me | Calibrate: retune the tone, or paste the version you edited and it learns from your changes. |
+| it doesn't sound like me | Calibrate: retune the tone, or paste the version you edited or sent and it learns from your changes. |
+| **what have you learned about me?** | A short check-in: everything it has learned so far, for you to keep, change or remove. |
 
-It learns as you go. When you correct a word or a phrase, it asks whether to remember it: always, just in this mode, just this piece, or no.
+It learns as you go. When you correct a word or a phrase, it asks whether to remember it: always, just in this mode, just this piece, or no. If you make the same change three times, it offers to make it a rule. Nothing is remembered until you say yes.
 
 ## Quick start
 
@@ -61,14 +62,18 @@ It learns as you go. When you correct a word or a phrase, it asks whether to rem
 - **An interview.** Questions like "tell me about something you worked on, the way you'd tell a friend over dinner" or "what words would make you cringe to see under your name?". Talking is best. Your spoken answers teach it how you actually sound.
 - **Your writing.** A few things you wrote yourself, ideally without AI help: a post, an email, a case study.
 - **A taste test.** The same sentence written two or three ways. You pick the one that sounds like you.
-- **Your edits.** Paste back a draft you changed, and it works out the pattern ("you always cut 'really'", "you split long sentences").
+- **Your edits.** Paste back a draft you changed, or the version you actually sent, and it works out the pattern ("you always cut 'really'", "you split long sentences"). After a draft it reminds you once that you can.
+- **Edits you keep making.** When the same change turns up three times, it offers to make it a rule.
+- **A check-in.** Ask "what have you learned about me?" at any time. It lists every rule it has learned, and you keep, change or remove each one. Now and then it offers this itself.
 - **A fingerprint.** Where the app can run code, it measures your writing (sentence lengths, punctuation, contractions, common words) and checks every draft against it, so it doesn't just swap one formula for another.
 
-Everything goes into one **voice file** with a **core voice** (who you are and how you sound) and **modes** for each place you write (LinkedIn, email, case study, chat messages and more). See [`examples/kit.voice.md`](examples/kit.voice.md) for a made-up one, and [`examples/polish.md`](examples/polish.md) for a before and after.
+It asks before it remembers anything, and what it learns goes into your voice file and nowhere else. [`examples/learning.md`](examples/learning.md) shows how that looks.
+
+Everything goes into one **voice file** with a **core voice** (who you are and how you sound) and **modes** for each place you write. The built-in modes are case study, LinkedIn or social post, email, chat message, interview answer, blog post, newsletter, talk script, short bio, cover letter, product spec and release notes, and you can add your own. See [`examples/kit.voice.md`](examples/kit.voice.md) for a made-up voice file, and [`examples/polish.md`](examples/polish.md) for a before and after.
 
 ## The habits it looks for
 
-The catalogue holds 34 current habits, each with an ID, a plain example, and a note on when to leave it alone. Five of the strongest are:
+The catalogue holds 36 current habits, each with an ID, a plain example, and a note on when to leave it alone. Five of the strongest are:
 
 1. **A contrast with no one:** "It's not a form, it's a conversation."
 2. **One-line closers:** "Let that sink in."
@@ -85,8 +90,8 @@ The full list is in [`pattern-catalogue.md`](skills/natural-voice/references/edi
 Natural Voice is a writing tool for your own words. Its limits:
 
 - **It doesn't promise to beat AI detectors.** Removing AI-sounding patterns can make writing read more plainly, but an informal 2026 test of a similar rewrite tool barely moved detector scores, and nobody has tested Natural Voice against them. It never shows a "human score".
-- **It can't remove AI watermarks.** Since August 2026, Claude marks the text its newer models write, and OpenAI reportedly started marking ChatGPT and Codex text in the EU in October 2026. These marks are hidden patterns in *which words get chosen*, not hidden characters. Mostly only the company that made them, or partners it has approved, can check for them, and cleaning characters doesn't touch them. If you run Natural Voice on Claude or ChatGPT, its rewrites may carry that company's mark too.
-- **It removes hidden *characters*.** Things like zero-width spaces, odd spacing, leftover AI citation markers, look-alike letters and hidden text that tries to give an AI instructions. That's useful, and it's a different thing from a watermark. If text carries a content credential (C2PA, a label saying where it came from), Natural Voice keeps it and tells you; it removes it only if you ask.
+- **It can't remove AI watermarks.** Claude has marked the text it writes since August 2026, now on older models as well as new ones, and OpenAI has marked ChatGPT and Codex text in the EU since December 2026. These marks are hidden patterns in *which words get chosen*, not hidden characters. Mostly only the company that made them, or partners it has approved, can check for them, and cleaning characters doesn't touch them. If you run Natural Voice on Claude or ChatGPT, its rewrites may carry that company's mark too.
+- **It removes hidden *characters*.** Things like zero-width spaces, odd spacing, leftover AI citation markers and highlight tags, look-alike letters and hidden text that tries to give an AI instructions. That's useful, and it's a different thing from a watermark. If text carries a content credential (C2PA, a label saying where it came from), Natural Voice keeps it and tells you; it removes it only if you ask.
 - **It's built not to invent.** No made-up facts, numbers, quotes, stories or feelings. Anything missing shows up as a visible `[ADD: ...]` gap.
 
 If an AI detector ever wrongly flags your own writing, your drafts and version history are the honest evidence, so keep them. In Write mode, when it runs on your computer, Natural Voice saves your notes and drafts in your Documents folder.
@@ -116,7 +121,7 @@ Natural Voice is a full plugin (the skill plus slash commands and helper agents)
 
 Plugins and skills need a paid plan with code execution turned on. A plugin added in Claude also shows up in Claude Code.
 
-### Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Devin
+### Codex, Grok Build (formerly Cursor), GitHub Copilot, Gemini CLI, OpenCode, Devin
 
 In your computer's Terminal:
 
@@ -146,6 +151,7 @@ Then, in any app, say **"set up Natural Voice"**.
 
 - Your voice file, samples and drafts stay with you. On your computer they live in a folder you can see, `Documents/Natural Voice` (voice files in `voices`, your writing samples in `samples`, drafts in `drafts`). In chat apps it's a file you download and upload again, or a small personal skill you upload once.
 - Your voice file lives outside the skill, so updating Natural Voice never touches it.
+- What it learns from your edits goes into your voice file and nowhere else. Natural Voice has no server, so nothing comes back to its maker or reaches other people who use it.
 - Natural Voice itself sends nothing anywhere. The AI app you run it in sees what you share with it, like any other chat. If you give it links to your own writing, your AI app opens those pages. Check your workplace's rules before sharing confidential work.
 - Your voice file is personal. Don't attach it to a GPT, Gem, Space or project that other people use: they can often get its files out.
 - It only learns from your own writing. Don't feed it other people's work as samples.
@@ -163,18 +169,19 @@ skills/natural-voice/          the portable skill: works in any app
   SKILL.md                     the main instructions
   references/
     jobs/                      setup, write, polish, clean, calibrate, voices
-    modes/                     places you write: case study, LinkedIn, email, chat and more
+    modes/                     places you write: case study, LinkedIn, email, newsletter, talk and more
     editing/                   pattern catalogue, review method, hidden characters,
                                fingerprint, detectors and watermarks
     roles/                     section writer, assembler, voice auditor, sample analyst
     templates/                 voice file, notes, change report
     interview.md               the voice interview
+    learning.md                how it learns from your edits, and the check-in
     writing-rules.md           truth rules and the order of authority
   scripts/                     optional Python helpers (hidden characters, fingerprint)
 commands/                      Claude Code slash commands
 agents/                        Claude Code helper agents
 research/                      the sources watched and a dated log of what changed
-tests/                         script tests and before/after test texts
+tests/                         script tests, and made-up example texts with checks a rewrite must pass
 dist/                          downloads made by scripts/build.py: the full plugin zip, the skill
                                zip (and a flat copy for Perplexity), and the chat-app instructions
 ```
@@ -184,6 +191,7 @@ dist/                          downloads made by scripts/build.py: the full plug
 Ideas, new modes, new patterns and fixes are welcome. You don't need to write code to help: a new AI habit you've spotted, a mode you wish existed, or a sentence in this README that confused you are all useful. See [AGENTS.md](AGENTS.md) for the rules (they apply to people too).
 
 - Edit files in `skills/natural-voice/`, then run `python3 scripts/build.py`, `python3 scripts/validate.py` and `python3 -m unittest discover -s tests/scripts`.
+- If you change how it writes, run the quality check as well. It runs Natural Voice on made-up example texts and conversations, and reports invented facts, missed AI habits, a lost voice and learning that goes wrong. The steps are in [`tests/prose/README.md`](tests/prose/README.md).
 - Keep instructions in plain language. Most people using this aren't developers.
 - Never add anyone's personal writing samples or voice files.
 - Every release bumps the version everywhere (`python3 scripts/bump_version.py X.Y.Z`), or apps keep their old copy.

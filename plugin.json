@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "natural-voice",
-  "version": "1.0.0",
-  "description": "Learns how you write and talk, then writes and polishes text in your own voice, removes hidden characters, and explains what it changed. Works in Claude, Codex, Gemini, Cursor, Copilot, Manus and chat apps.",
+  "version": "1.1.0",
+  "description": "Learns how you write and talk, then writes and polishes text in your own voice, removes hidden characters, and explains what it changed. Works in Claude, Codex, Gemini, Grok Build (formerly Cursor), Copilot, Manus and chat apps.",
   "author": {
     "name": "Nishesh Jaiswal",
     "url": "https://github.com/nishjaiswal"

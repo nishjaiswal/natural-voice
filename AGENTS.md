@@ -10,8 +10,8 @@ The owner is a designer, not a developer. Many people who install Natural Voice 
 - `commands/` and `agents/` are the Claude Code slash commands and helper agents.
 - `.claude-plugin/`, `plugin.json`, `.agents/plugins/marketplace.json`, `gemini-extension.json` and `GEMINI.md` tell each app how to install the skill.
 - `dist/` holds the downloads. `scripts/build.py` makes them. Never edit `dist/` by hand.
-- `research/` holds the dated source list and research log. `tests/` holds the script tests and prose fixtures.
-- `.claude/commands/refresh-research.md` is the maintainer's monthly refresh. It is not part of the plugin and never ships.
+- `research/` holds the dated source list and research log. `tests/` holds the script tests, the prose fixtures and the learning scenarios. `scripts/check_prose.py` scores a rewrite against the fixtures (`tests/prose/README.md`).
+- `.claude/commands/` holds the maintainer's commands: the monthly refresh (`refresh-research.md`) and the quality check (`check-quality.md`). They are not part of the plugin and never ship.
 
 ## How to write
 
@@ -58,6 +58,8 @@ claude plugin validate . --strict
 ```
 
 If you changed `references/` file names or folders, update `SECTION_ORDER` in `scripts/build.py`. The build stops with a clear message if a file has no place.
+
+If you changed how the skill writes (`SKILL.md` or anything in `references/`), also run the quality check: `/check-quality` in Claude Code, or the steps in `tests/prose/README.md`. It runs the skill on the made-up examples and learning scenarios, and reports invented facts, missed AI habits, a lost voice and learning that goes wrong. If you couldn't run it, say so.
 
 Then tell the owner in plain words: what changed, what could break, how to check it (what to type or tap through), and what you didn't check.
 

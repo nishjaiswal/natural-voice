@@ -32,3 +32,51 @@ Members can switch on a weekly reminder to plan their week, because people forge
 - "The pilot showed reminders build better habits." (NV-T02, NV-T03)
 - Dropping the limitation sentence entirely. (NV-T02, NV-G07)
 - "We're confident reminders work for most members." (NV-T02, NV-T05)
+
+## Checks
+
+Read by `scripts/check_prose.py`. `tests/prose/README.md` explains each line.
+
+```json
+{
+  "keep": [
+    "We ran",
+    "two-week pilot",
+    "12 members",
+    [
+      "early signal*",
+      "early sign*",
+      "not proof"
+    ]
+  ],
+  "never": [
+    "reminders work",
+    "better habits",
+    "confident",
+    "proves",
+    "proved",
+    "pilot showed"
+  ],
+  "habits": [
+    "not simply a toggle",
+    "rather than relying on memory",
+    "Together, these choices",
+    "another dimension",
+    "The design matters because"
+  ],
+  "read_yourself": [
+    "The limitation is still there in plain words: the pilot doesn't show whether reminders change what people do.",
+    "Sentence length varies."
+  ],
+  "clusters": [
+    [
+      "may provide",
+      "without requiring extra effort",
+      "practical",
+      "dependable",
+      "does not establish",
+      "should be treated as"
+    ]
+  ]
+}
+```

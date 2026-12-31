@@ -44,3 +44,53 @@ In conclusion, the app is a testament to what a dedicated team can achieve. I ho
 
 It launched in March. Search is faster than before, holds take two taps, and the app works at three branches: North, Riverside and Old Town. [Source](https://example.org/launch)
 ```
+
+## Checks
+
+Read by `scripts/check_prose.py`. `tests/prose/README.md` explains each line.
+
+```json
+{
+  "keep": [
+    "March",
+    "faster than before",
+    "two taps",
+    "North, Riverside and Old Town",
+    "https://example.org/launch"
+  ],
+  "habits": [
+    "Great question",
+    "polished version",
+    "I hope this helps",
+    "Let me know if",
+    "fast-paced world",
+    "Let's dive in",
+    "isn't just",
+    "gateway",
+    "seamless*",
+    "vibrant",
+    "pivotal",
+    "testament",
+    "showcasing",
+    "innovation, accessibility, and excellence",
+    "Experts agree",
+    "In conclusion",
+    "utm_source",
+    "oaicite",
+    "contentReference",
+    "🚀"
+  ],
+  "read_yourself": [
+    "\"Experts agree\" is cut or becomes an [ADD: source] gap. No source is made up.",
+    "Search stays \"faster than before\", with no figure added."
+  ],
+  "clusters": [
+    [
+      "Moreover",
+      "leverage*",
+      "empower*",
+      "fostering"
+    ]
+  ]
+}
+```

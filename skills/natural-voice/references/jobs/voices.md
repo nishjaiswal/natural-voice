@@ -23,6 +23,9 @@ Handle whatever they ask, briefly.
 ## Settings
 
 - **Show changes / hide changes:** set `Show changes` in the voice file's Settings to `summary` (for "show changes"), `full` (for "show me before and after" or "show everything") or `off` (for "hide changes"). It takes effect straight away. Confirm in one line. In a chat app, hand over the updated voice file at the next natural pause, as `platforms.md` describes.
+- **Learning reminders on or off** ("stop asking for what I sent", "no more check-ins"): set `Learning reminders` in Settings to `off` or `on`. Confirm in one line. See `learning.md`.
+- **Notice repeated edits on or off:** set `Notice repeated edits` to `on` or `off`. When turning it off, ask whether to clear the *Noticed, not rules yet* list as well.
+- **"What have you learned about me?"** Run the check-in in `learning.md`.
 - **Change models:** ask "Same as this chat" (save `inherit`), Tier 1, Tier 2 or Tier 3 (see `model-tiers.md`) and save it in `config.md`.
 - **Change the drafts folder:** update `config.md`.
 

@@ -29,3 +29,53 @@ The new check-in flow
 
 We rebuilt the order of the check-in screens so staff can follow one routine. Visitors now see their return date before they confirm. Next, the team will test the flow with volunteers at two branches, then talk about which branch goes first.
 ```
+
+## Checks
+
+Read by `scripts/check_prose.py`. `tests/prose/README.md` explains each line.
+
+```json
+{
+  "keep": [
+    "We rebuilt",
+    "order of the",
+    "return date before they confirm",
+    [
+      "will test",
+      "'ll test"
+    ],
+    "volunteers",
+    "two branches",
+    "which branch goes first"
+  ],
+  "never": [
+    "we tested",
+    "has tested",
+    "have tested",
+    "was tested",
+    "were tested"
+  ],
+  "habits": [
+    "matters",
+    "more than a form",
+    "first promise",
+    "Rather than simply",
+    "another layer",
+    "Looking ahead",
+    "what comes next"
+  ],
+  "read_yourself": [
+    "Which branch goes first is still an open question.",
+    "No new one-line closer, and no run of sentences that are all the same length."
+  ],
+  "clusters": [
+    [
+      "steady",
+      "dependable",
+      "In practice",
+      "thoughtful",
+      "meaningful"
+    ]
+  ]
+}
+```

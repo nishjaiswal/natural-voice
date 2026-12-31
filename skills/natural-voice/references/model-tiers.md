@@ -31,13 +31,13 @@ Unless the person chose a tier, helpers use the same model as their session. The
 
 ## Model families by vendor
 
-These are aliases or family names, not versions (last checked 2026-10-08). Vendors rename families from time to time, and the maintainer refresh updates this table. If a name here stops working, use the vendor's current equivalents, and maintainers should update this table.
+These are aliases or family names, not versions (last checked 2026-12-31; the Mistral row was last checked 2026-10-08). Vendors rename families from time to time, and the maintainer refresh updates this table. If a name here stops working, use the vendor's current equivalents, and maintainers should update this table.
 
 | Vendor | Top | Mid | Fast | How to pick in a helper call |
 |---|---|---|---|---|
 | Anthropic (Claude Code, Agent SDK) | `fable`, stepping down to `opus` if the plan doesn't include it | `sonnet` | `haiku` | `model: fable` etc. on the subagent; aliases resolve to the newest version of that family |
-| OpenAI (Codex) | the current flagship GPT model | the default Codex model | the current "mini" model | Set in the person's Codex config or profile; helpers usually inherit |
-| Google (Gemini CLI, Antigravity) | Gemini Pro | Gemini Flash | Gemini Flash-Lite | The app's model setting; helpers usually inherit |
+| OpenAI (Codex) | the current flagship GPT model (the Astra family) | the default Codex model (or the Sol family) | the smallest current model (the Luna family; older versions were called "mini") | Set in the person's Codex config or profile; helpers usually inherit |
+| Google (Gemini CLI, Antigravity) | the current flagship Gemini model (the Argon family since October 2026; Gemini Pro before that) | Gemini Flash | Gemini Flash-Lite | The app's model setting; helpers usually inherit |
 | Mistral (Vibe CLI) | Mistral Large | Mistral Medium | Mistral Small | Vibe settings |
 | Chat apps (all vendors) | The person chooses in the app's model menu. You can't switch models from inside a chat. | | | |
 

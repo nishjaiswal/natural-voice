@@ -282,8 +282,16 @@ class CitationResidue(unittest.TestCase):
         self.assertEqual(cleaned, "The sky is blue. Water is wet.")
         self.assertEqual(by_category(report)["citations"]["count"], 3)
 
+    def test_gemini_span_markers_are_removed(self):
+        cleaned, report = clean("[span_0](start_span)The sky is blue.[span_0](end_span) "
+                                "[span_12](start_span)Water is wet. [span_12](end_span)")
+        self.assertEqual(cleaned, "The sky is blue. Water is wet.")
+        self.assertEqual(by_category(report)["citations"]["count"], 4)
+        self.assertEqual(by_category(report)["citations"]["details"], {"Gemini span marker": 4})
+
     def test_normal_brackets_are_left_alone(self):
-        text = "See [1] and [note: cite later] and the turn of 2020."
+        text = ("See [1] and [note: cite later] and the turn of 2020. "
+                "A link such as [span_1](https://example.com/start_span) or [spanner](start_span) stays.")
         cleaned, _ = clean(text)
         self.assertEqual(cleaned, text)
 
@@ -305,6 +313,100 @@ class CitationResidue(unittest.TestCase):
         text = "https://example.com/?utm_source=newsletter and https://example.com/?utm_source=chatgpt.community"
         cleaned, _ = clean(text)
         self.assertEqual(cleaned, text)
+
+
+class HighlightTags(unittest.TestCase):
+    """<mark> tags, which Gemini can leave around text it highlighted."""
+
+    TEXT = "Intro. <mark>Customers pick a time slot.</mark> Then they get a reminder."
+    PLAIN = "Intro. Customers pick a time slot. Then they get a reminder."
+
+    def test_kept_and_reported_by_default(self):
+        cleaned, report = clean(self.TEXT)
+        self.assertEqual(cleaned, self.TEXT)
+        item = by_category(report)["highlight_tags"]
+        self.assertEqual(item["count"], 2)
+        self.assertEqual(item["action"], "keep")
+        self.assertEqual(item["flag"], "--remove-highlights")
+        self.assertEqual(item["positions"], [{"line": 1, "column": 8}, {"line": 1, "column": 41}])
+        self.assertEqual(report["exit_code"], ti.EXIT_FINDINGS)
+
+    def test_removed_when_asked_and_the_words_stay(self):
+        cleaned, report = clean(self.TEXT, remove_highlights=True)
+        self.assertEqual(cleaned, self.PLAIN)
+        item = by_category(report)["highlight_tags"]
+        self.assertEqual(item["count"], 2)
+        self.assertEqual(item["action"], "remove")
+        self.assertEqual(report["exit_code"], ti.EXIT_OK)
+
+    def test_attributes_capitals_and_spaces_inside_the_tag(self):
+        cases = {
+            '<mark class="note">Kept</mark>': "Kept",
+            "<MARK>Kept</MARK>": "Kept",
+            "<mark >Kept</mark >": "Kept",
+            '<mark style="background: yellow">Kept words</mark> here': "Kept words here",
+            "Two <mark>one</mark> and <mark>two</mark>.": "Two one and two.",
+            "<mark>Across\ntwo lines.</mark>": "Across\ntwo lines.",
+        }
+        for before, after in cases.items():
+            with self.subTest(before=before):
+                cleaned, report = clean(before, remove_highlights=True)
+                self.assertEqual(cleaned, after)
+                self.assertEqual(by_category(report)["highlight_tags"]["count"], before.lower().count("mark"))
+
+    def test_other_tags_and_plain_words_are_left_alone(self):
+        text = ("The <marker> and <markdown> tags stay, and so does <em>mark</em>. "
+                "A bare mark> or <mark with no end stays too, like &lt;mark&gt;.")
+        cleaned, report = clean(text, remove_highlights=True)
+        self.assertEqual(cleaned, text)
+        self.assertNotIn("highlight_tags", by_category(report))
+        self.assertEqual(report["exit_code"], ti.EXIT_OK)
+
+    def test_tags_inside_markdown_code_are_left_alone(self):
+        code = ("Write `<mark>` and `</mark>` around the words, or ``<mark>`` in a longer span.\n\n"
+                "```html\n<p><mark>Example</mark></p>\n```\n\n"
+                "~~~\n<mark>Another</mark>\n~~~\n\n")
+        text = code + "Real one: <mark>word</mark>."
+        cleaned, report = clean(text, remove_highlights=True)
+        self.assertEqual(cleaned, code + "Real one: word.")
+        self.assertEqual(by_category(report)["highlight_tags"]["count"], 2)
+        self.assertEqual(report["left_alone"], {"highlight tag inside code": 7})
+
+        report = ti.inspect_text(code)
+        self.assertNotIn("highlight_tags", by_category(report))
+        self.assertEqual(report["exit_code"], ti.EXIT_OK)
+
+    def test_a_code_span_must_close_on_the_same_line(self):
+        cleaned, _ = clean("An open ` tick, then <mark>words</mark>.\nNext ` line.", remove_highlights=True)
+        self.assertEqual(cleaned, "An open ` tick, then words.\nNext ` line.")
+
+    def test_an_unclosed_code_block_runs_to_the_end(self):
+        text = "Before <mark>a</mark>.\n```\n<mark>b</mark>\n"
+        cleaned, _ = clean(text, remove_highlights=True)
+        self.assertEqual(cleaned, "Before a.\n```\n<mark>b</mark>\n")
+
+    def test_a_tag_split_by_an_invisible_character_is_still_found(self):
+        cleaned, _ = clean("<ma\u200brk>Split</mark>", remove_highlights=True)
+        self.assertEqual(cleaned, "Split")
+
+    def test_reports_say_what_was_found_and_how_to_remove_it(self):
+        result = run(["inspect"], self.TEXT.encode("utf-8"))
+        self.assertEqual(result.returncode, 1)
+        shown = result.stdout.decode("utf-8")
+        self.assertIn("Summary: Found 2 highlight tags.", shown)
+        self.assertIn("Clean keeps them unless you add --remove-highlights.", shown)
+
+        kept = run(["clean"], self.TEXT.encode("utf-8"))
+        self.assertEqual(kept.returncode, 1)
+        self.assertEqual(kept.stdout.decode("utf-8"), self.TEXT)
+        self.assertIn("To remove them, run clean again with --remove-highlights.", kept.stderr.decode("utf-8"))
+
+        removed = run(["clean", "--remove-highlights"], self.TEXT.encode("utf-8"))
+        self.assertEqual(removed.returncode, 0)
+        self.assertEqual(removed.stdout.decode("utf-8"), self.PLAIN)
+        report = removed.stderr.decode("utf-8")
+        self.assertIn("Summary: Made 2 changes.", report)
+        self.assertIn("Removed 2 highlight tags and kept the words between them", report)
 
 
 class PrivateUse(unittest.TestCase):
@@ -338,10 +440,12 @@ class Idempotency(unittest.TestCase):
     SAMPLE = ("\ufeffHel\u200blo\u00a0wor\u00adld. p\u0430ypal \u202eabc\u202c "
               + tags("secret") + " Sales rose\u3010" + "4\u2020source\u3011. [cite: 2] "
               + "https://example.com/?utm_source=chatgpt.com&a=1 " + FAMILY + " " + RED_HEART
-              + " \ue200cite\ue202turn0search0\ue201 " + C2PA_LIKE + "\u200b\u200d\u200b\u2060 end\x07")
+              + " \ue200cite\ue202turn0search0\ue201 " + C2PA_LIKE + "\u200b\u200d\u200b\u2060 end\x07"
+              + " <mark>Shown</mark> and `<mark>` in code")
 
     def test_cleaning_twice_equals_cleaning_once(self):
-        for options in ({}, {"remove_tags": True, "remove_bidi": True, "remove_provenance": True},
+        for options in ({}, {"remove_tags": True, "remove_bidi": True, "remove_provenance": True,
+                             "remove_highlights": True},
                         {"straight_quotes": True, "ascii_ellipsis": True, "nfc": True}):
             with self.subTest(options=options):
                 once, _ = clean(self.SAMPLE, **options)
@@ -598,6 +702,14 @@ class LongInputsStayFast(unittest.TestCase):
         text = "!" * 100_000 + "http://x/" + ")" * 100_000
         self.assertLess(seconds(ti.compare_texts, "a", b"", text, "b", b"", text, []), self.LIMIT)
 
+    def test_highlight_tags_among_many_backticks(self):
+        for text in ("<mark>" + "`a``b```c" * 22_000 + "</mark>",       # one line, runs that never pair
+                     "<mark>x</mark>`" * 13_000,                         # tags and ticks taking turns
+                     "<mark " * 33_000 + ">",                            # openings that never close
+                     ("```\n<mark>\n" * 20_000)):                        # code blocks opening and closing
+            with self.subTest(start=text[:12]):
+                self.assertLess(seconds(lambda: clean(text, remove_highlights=True)), self.LIMIT)
+
 
 class ReportsStaySmall(unittest.TestCase):
     def test_one_huge_word_of_look_alike_letters(self):
@@ -720,10 +832,13 @@ TRICKY = [
     "[cite: 1]", "[cite_start]", "[cite_end]", "[cite_", "end]", "citeturn0search0", "turn1news2", "cite",
     "\u3010", "4\u2020source", "\u3011", ":contentReference[oaicite:0]{index=0}", "[oaicite:1]",
     "https://x.co/?utm_source=chatgpt.com", "&a=1", "?utm_source=openai", "entity", '["people","Bob"]',
+    "<mark>", "</mark>", "<ma", "rk>", "<", ">", "`", "``", "```", "~~~",
+    "[span_0](start_span)", "[span_0](end_span)", "[span_", "0](", "start_span)",
 ]
 OPTION_SETS = (
     {},
-    {"remove_tags": True, "remove_bidi": True, "remove_provenance": True, "remove_private_use": True},
+    {"remove_tags": True, "remove_bidi": True, "remove_provenance": True, "remove_private_use": True,
+     "remove_highlights": True},
     {"straight_quotes": True, "ascii_ellipsis": True, "nfc": True, "normalise_newlines": True},
 )
 
